@@ -1,0 +1,6 @@
+{
+  "model": "Claude Sonnet 4.6 (Thinking)",
+  "autoExecutionPolicy": "request-review",
+  "internetAccess": "deny",
+  "artifactReviewMode": "asks-for-review"
+}
