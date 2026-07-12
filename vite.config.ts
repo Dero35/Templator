@@ -17,10 +17,24 @@ export default defineConfig({
     electron([
       {
         entry: 'src/main/index.ts',
-        // First file that Vite will look at and complie it as Node.js 
+        vite: {
+          build: {
+            rollupOptions: {
+              external: ['better-sqlite3']
+            }
+          }
+        }
       },
       {
         entry: 'src/preload/index.ts',
+        vite: {
+          build: {
+            outDir: 'dist-electron',
+            rollupOptions: {
+              output: {entryFileNames: 'preload.js'}
+            }
+          }
+        },
         onstart(options) {
           options.reload()
           // Entry for the bridge - preload
