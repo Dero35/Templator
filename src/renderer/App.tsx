@@ -19,16 +19,21 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer"
 
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs"
+
 import { Button } from "@/components/ui/button"
+import { AddTemplateForm } from "@/components/ui/addTemplateForm"
+import { Toaster } from "@/components/ui/sonner"
 
 import { useState } from "react"
   
@@ -43,10 +48,6 @@ import { useState } from "react"
       const [query, setQuery] = useState('')
       const [results, setResults] = useState<Template[]>([])
       const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null)
-      const [newTitle, setNewTitle] = useState('')
-      const [newBody, setNewBody] = useState('')
-      const [newCategory, setNewCategory] = useState('')
-      const [newTags, setNewTags] = useState('')
 
       // Called every time the search 1input changes 
       async function handleSearch(value: string) {
@@ -122,69 +123,29 @@ import { useState } from "react"
                   <DrawerTitle>Template Manager</DrawerTitle>
                   <DrawerDescription>Add new templates or remove existing ones</DrawerDescription>
                 </DrawerHeader>
-                <div className="p-4 space-y-6 flex-1 overflow-y-auto">
-                  <form
-                    onSubmit={async (e) => {
-                      e.preventDefault()
-                      await window.api.addTemplate(newTitle, newBody, newCategory, newTags) 
 
-                      setNewTitle('')
-                      setNewBody('')
-                      setNewCategory('')
-                      setNewTags('')
-
-                      console.log("Template saved successfully!");
-                      
-                    }}
-                    className="space-y-4"
-                  >
-                    <div className="space-y2">
-                      <Label className="mb-2" htmlFor="title">Title</Label>
-                      <Input
-                        id="title"
-                        placeholder="e.g. Refund Policy"
-                        value={newTitle}
-                        onChange={(e) => setNewTitle(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label className="mb-2" htmlFor="category">Category</Label>
-                        <Input
-                          id="category"
-                          placeholder="e.g. Shipping"
-                          value={newCategory}
-                          onChange={(e) => setNewCategory(e.target.value)}
-                        />
+                <div className="p-4 flex-1 overflow-y-auto">
+                  <Tabs defaultValue="add" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2 mb-6 ">
+                      <TabsTrigger value="add">Add Template</TabsTrigger>
+                      <TabsTrigger value="manage">Manage</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="add">
+                      <div className="p-4 space-y-6 flex-1 overflow-y-auto">
+                        <AddTemplateForm></AddTemplateForm>
                       </div>
-                      <div className="space-y-2">
-                        <Label className="mb-2" htmlFor="tags">Tags</Label>
-                        <Input
-                          id="tags"
-                          placeholder="e.g. delay, apology"
-                          value={newTags}
-                          onChange={(e) => setNewTags(e.target.value)}
-                        />
+                    </TabsContent>
+                    <TabsContent value="manage">
+                      <div className="text-center py-10 text-muted-foreground">
+                        Coming soon
                       </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="mb-2" htmlFor="body">Template Body</Label>
-                      <Textarea
-                        id="body"
-                        placeholder="Type the full template here..."
-                        className="min-h-fit"
-                        value={newBody}
-                        onChange={(e) => setNewBody(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <Button type="submit" className="w-full">Save template</Button>
-                  </form>  
+                    </TabsContent>                    
+                  </Tabs>
                 </div>               
               </DrawerContent>
             </Drawer>
           </div>
+          <Toaster position="top-center" theme="light" />
         </div>
       )
     }
