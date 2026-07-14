@@ -64,8 +64,8 @@ import { useState } from "react"
       }
 
       return (
-        <div className="min-h-screen bg-zinc-900 flex items-center justify-center p-8">
-          <Command shouldFilter={false} className="border border-zinc-700 shadow-2xl w-full max-w-xl lg:max-w-3xl xl:max-w-5xl">
+        <div className="min-h-screen flex items-center justify-center p-8">
+          <Command shouldFilter={false} className="w-full max-w-xl lg:max-w-3xl xl:max-w-5xl">
             <CommandInput 
               placeholder="Search templates..." 
               value={query}
@@ -125,15 +125,13 @@ import { useState } from "react"
                 </DrawerHeader>
 
                 <div className="p-4 flex-1 overflow-y-auto">
-                  <Tabs defaultValue="add" className="w-full">
+                  <Tabs defaultValue="add" className="w-full h-full">
                     <TabsList className="grid w-full grid-cols-2 mb-6 ">
                       <TabsTrigger value="add">Add Template</TabsTrigger>
                       <TabsTrigger value="manage">Manage</TabsTrigger>
                     </TabsList>
-                    <TabsContent value="add">
-                      <div className="p-4 space-y-6 flex-1 overflow-y-auto">
-                        <AddTemplateForm></AddTemplateForm>
-                      </div>
+                    <TabsContent value="add">                      
+                      <AddTemplateForm></AddTemplateForm>                      
                     </TabsContent>
                     <TabsContent value="manage">
                       <div className="text-center py-10 text-muted-foreground">

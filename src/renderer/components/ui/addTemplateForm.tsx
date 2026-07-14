@@ -32,11 +32,11 @@ export function AddTemplateForm() {
                 setNewTags('')
 
                 toast.success("Template Saved", {
-                    description: `"${newTitle}" has been added to your`
+                    description: `"${newTitle}" has been added to your database`
                 })
                             
             }}
-            className="space-y-4"
+            className="space-y-4 h-full flex flex-col"
         >
             <div className="space-y2">
                 <Label className="mb-2" htmlFor="title">Title</Label>
@@ -67,12 +67,12 @@ export function AddTemplateForm() {
                     />
                 </div>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2 flex-1 pb-4 h-full">
                 <Label className="mb-2" htmlFor="body">Template Body</Label>
                     <Textarea
                         id="body"
                         placeholder="Type the full template here..."
-                        className="min-h-fit"
+                        className="h-full resize-none"
                         value={newBody}
                         onChange={(e) => setNewBody(e.target.value)}                        
                     />
