@@ -16,4 +16,7 @@ contextBridge.exposeInMainWorld('api', {
 
     deleteTemplate: (id: number) =>
         ipcRenderer.invoke('delete-template', id),
+
+    updateTemplate: (id: number, title: string, body: string, category: string, tags: string) =>
+        ipcRenderer.invoke('update-template', id, title, body, category, tags),
 })

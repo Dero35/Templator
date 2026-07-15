@@ -90,11 +90,11 @@ import { useState } from "react"
             </CommandList>
           </Command>
           <Dialog open={selectedTemplate != null} onOpenChange={(open) => !open && setSelectedTemplate(null)}>
-            <DialogContent className="sm:max-w-xl lg:max-w-3xl xl:max-w-5xl">
+            <DialogContent className="sm:max-w-[40rem]">
               <DialogHeader>
                 <DialogTitle>{selectedTemplate?.title}</DialogTitle>
-              </DialogHeader>
-              <div className="whitespace-pre-wrap text-sm text-zinc-900 overflow-y-auto max-h-[50vh] lg:max-h-[70vh] pr-2">
+              </DialogHeader>            
+              <div className="whitespace-pre-wrap overflow-y-auto max-h-[60vh] min-w-0 break-words">
                 {selectedTemplate?.body}
               </div>
               <div className="flex justify-end mt-4">

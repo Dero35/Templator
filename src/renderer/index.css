@@ -129,5 +129,6 @@
     }
   html {
     @apply font-sans;
+    font-size: clamp(1rem, 0.73rem + 0.54vw, 1.375rem);
     }
 }

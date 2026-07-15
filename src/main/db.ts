@@ -61,3 +61,10 @@ export function deleteTemplate(id: number) {
     return db.prepare('DELETE FROM templates WHERE id = ?').run(id)
 }
 
+
+export function updateTemplate(id: number, title: string, body: string, category: string, tags: string) {
+    const stmt = db.prepare(
+        "UPDATE templates SET title = ?, body = ?, category = ?, tags = ? WHERE id = ?"
+    )
+    return stmt.run(title, body, category, tags, id)
+}

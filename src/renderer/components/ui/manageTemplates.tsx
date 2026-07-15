@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { toast } from "sonner"
+import { AddTemplateForm } from "@/components/ui/addTemplateForm"
+import type { Template } from "@/electron"
 
-interface Template {
-    id: number 
-    title: string
-}
+
 
 export function ManageTemplates() {
     const [templates, setTemplates] = useState<Template[]>([])
+    const [editingTemplate, setEditingTemplate] = useState<Template | null>(null)
 
     async function fetchTemplates() {
         const data = await window.api.getAllTemplates()
@@ -31,6 +31,19 @@ export function ManageTemplates() {
         }
     }
 
+    if (editingTemplate) {
+        return (
+            <AddTemplateForm
+                template={editingTemplate}
+                onSaved={() => {
+                    setEditingTemplate(null)
+                    fetchTemplates()
+                }}
+                onCancel={() => setEditingTemplate(null)}
+            />
+        )
+    }
+
     return (
         <div className="space-y-4 flex-1 min-h-0 flex flex-col">
             <p>You have {templates.length} templates saved.</p>
@@ -46,12 +59,14 @@ export function ManageTemplates() {
                         <CardContent>
                             <Button 
                                 variant="secondary"
-                                onClick={() => toast.info("Edit feature comming soon!")}
+                                className="w-1/2"
+                                onClick={() => setEditingTemplate(template)}
                             >
                                 Edit   
                             </Button>
                             <Button
                                 variant="destructive"
+                                className="w-1/2"
                                 onClick={() => handleDelete(template.id, template.title)}
                             >
                                 Delete

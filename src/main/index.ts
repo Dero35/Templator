@@ -5,7 +5,8 @@ import {
     searchTemplates,
     getAllTemplates,
     addTemplate,
-    deleteTemplate
+    deleteTemplate,
+    updateTemplate
 } from './db.js'
   
 // Recreate CommonJS __dirname for ESM compatibility
@@ -29,6 +30,10 @@ ipcMain.handle('add-template', (_event, title: string, body: string, category: s
 
 ipcMain.handle('delete-template', (_event, id: number) => {
     return deleteTemplate(id)
+})
+
+ipcMain.handle('update-template', (_event, id: number, title: string, body: string, category: string, tags: string) => {
+    return updateTemplate(id, title, body, category, tags)
 })
 
 // Window parameters function

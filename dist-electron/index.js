@@ -32,6 +32,9 @@ function addTemplate(title, body, category, tags) {
 function deleteTemplate(id) {
 	return db.prepare("DELETE FROM templates WHERE id = ?").run(id);
 }
+function updateTemplate(id, title, body, category, tags) {
+	return db.prepare("UPDATE templates SET title = ?, body = ?, category = ?, tags = ? WHERE id = ?").run(title, body, category, tags, id);
+}
 //#endregion
 //#region src/main/index.ts
 var __filename = fileURLToPath(import.meta.url);
@@ -47,6 +50,9 @@ ipcMain.handle("add-template", (_event, title, body, category, tags) => {
 });
 ipcMain.handle("delete-template", (_event, id) => {
 	return deleteTemplate(id);
+});
+ipcMain.handle("update-template", (_event, id, title, body, category, tags) => {
+	return updateTemplate(id, title, body, category, tags);
 });
 function createWindow() {
 	const win = new BrowserWindow({

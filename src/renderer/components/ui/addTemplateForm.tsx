@@ -2,15 +2,22 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-
-import { useState } from "react"
 import { toast } from "sonner"
 
-export function AddTemplateForm() {
-    const [newTitle, setNewTitle] = useState('')
-    const [newBody, setNewBody] = useState('')
-    const [newCategory, setNewCategory] = useState('')
-    const [newTags, setNewTags] = useState('')
+import { useState } from "react"
+import type { Template } from "@/electron"
+
+interface AddTemplateFormProps {
+    template?: Template
+    onSaved?: () => void 
+    onCancel?: () => void 
+}
+
+export function AddTemplateForm({ template, onSaved, onCancel }: AddTemplateFormProps) {
+    const [newTitle, setNewTitle] = useState(template?.title ?? '')
+    const [newBody, setNewBody] = useState(template?.body ?? '')
+    const [newCategory, setNewCategory] = useState(template?.category ?? '')
+    const [newTags, setNewTags] = useState(template?.tags ?? '')
 
     return (
         <form
@@ -24,17 +31,25 @@ export function AddTemplateForm() {
                     return
                 }
 
-                await window.api.addTemplate(newTitle, newBody, newCategory, newTags) 
+                if (template) {
+                    await window.api.updateTemplate(template.id, newTitle, newBody, newCategory, newTitle)
+                    toast.success("Template Updated", {
+                        description: `"${newTitle}" has been updated`
+                    })
+                } else {
+                    await window.api.addTemplate(newTitle, newBody, newCategory, newTags)
 
-                setNewTitle('')
-                setNewBody('')
-                setNewCategory('')
-                setNewTags('')
+                    setNewTitle('')
+                    setNewBody('')
+                    setNewCategory('')
+                    setNewTags('')
 
-                toast.success("Template Saved", {
-                    description: `"${newTitle}" has been added to your database`
-                })
-                            
+                    toast.success("Template Saved", {
+                        description: `"${newTitle}" has been added to your database`
+                    })
+                }
+
+                onSaved?.()                            
             }}
             className="space-y-4 h-full flex flex-col"
         >
@@ -77,7 +92,16 @@ export function AddTemplateForm() {
                         onChange={(e) => setNewBody(e.target.value)}                        
                     />
             </div>
-            <Button type="submit" className="w-full">Save template</Button>
+            <div className="flex gap-4">
+                {template &&  (
+                    <Button type="button" variant="outline" className="flex-1" onClick={onCancel}>
+                        Cancel
+                    </Button>
+                )}
+                <Button type="submit" className="flex-1">
+                    {template ? "Save Changes" : "Save Template"}
+                </Button>
+            </div>            
         </form>
     )
 }

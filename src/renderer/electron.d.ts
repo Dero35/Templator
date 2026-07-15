@@ -3,9 +3,10 @@ export interface IElectronAPI {
     getAllTemplates: () => Promise<Template[]>
     addTemplate: (title: string, body: string, category: string, tags: string) => Promise<number>
     deleteTemplate: (id: number) => Promise<void>
+    updateTemplate: (id: number, title: string, body: string, category: string, tags: string) => Promise<void>
 }
 
-interface Template {
+export interface Template {
     id: number
     title: string
     body: string
