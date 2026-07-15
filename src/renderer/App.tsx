@@ -33,6 +33,7 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { AddTemplateForm } from "@/components/ui/addTemplateForm"
+import { ManageTemplates } from "./components/ui/manageTemplates"
 import { Toaster } from "@/components/ui/sonner"
 
 import { useState } from "react"
@@ -124,19 +125,17 @@ import { useState } from "react"
                   <DrawerDescription>Add new templates or remove existing ones</DrawerDescription>
                 </DrawerHeader>
 
-                <div className="p-4 flex-1 overflow-y-auto">
+                <div className="p-4 flex-1 min-h-0">
                   <Tabs defaultValue="add" className="w-full h-full">
                     <TabsList className="grid w-full grid-cols-2 mb-6 ">
                       <TabsTrigger value="add">Add Template</TabsTrigger>
                       <TabsTrigger value="manage">Manage</TabsTrigger>
                     </TabsList>
-                    <TabsContent value="add">                      
+                    <TabsContent className="flex flex-col min-h-0" value="add">                      
                       <AddTemplateForm></AddTemplateForm>                      
                     </TabsContent>
-                    <TabsContent value="manage">
-                      <div className="text-center py-10 text-muted-foreground">
-                        Coming soon
-                      </div>
+                    <TabsContent className="flex flex-col min-h-0" value="manage">
+                      <ManageTemplates></ManageTemplates>
                     </TabsContent>                    
                   </Tabs>
                 </div>               

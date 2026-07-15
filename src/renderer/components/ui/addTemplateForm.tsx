@@ -67,12 +67,12 @@ export function AddTemplateForm() {
                     />
                 </div>
             </div>
-            <div className="space-y-2 flex-1 pb-4 h-full">
+            <div className="space-y-2 flex-1 pb-4 min-h-0">
                 <Label className="mb-2" htmlFor="body">Template Body</Label>
                     <Textarea
                         id="body"
                         placeholder="Type the full template here..."
-                        className="h-full resize-none"
+                        className="h-full field-sizing-fixed resize-none"
                         value={newBody}
                         onChange={(e) => setNewBody(e.target.value)}                        
                     />
