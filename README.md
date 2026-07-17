@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# Templator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An all-in-one helper tool for customer support agents — instant template search today, with workflow roadmaps and more on the way.
 
-Currently, two official plugins are available:
+Templator is a 100% offline desktop app built with Electron. Instead of hunting through chat history for that one phrasing you used last week, open the command palette, search, and copy a ready-made response in seconds.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project started as a hands-on way to learn Electron — main/renderer/preload processes, IPC, contextBridge, the whole model — and grew into a genuinely useful tool along the way.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Fast, keyboard-driven search** — a command palette searches templates by title, body, and tags as you type
+- **Fully offline** — all data lives in a local SQLite database; no network calls, no accounts, no telemetry
+- **Template management** — add, edit, and delete templates, organized with categories and tags
+- **One-click copy** — preview a template and copy it to your clipboard in a click
 
-## Expanding the ESLint configuration
+## Roadmap
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Planned for future releases:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Workflow roadmaps** — step-by-step guidance for handling a support case before escalating a ticket to the second line
+- More to come
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Electron](https://www.electronjs.org/) — cross-platform desktop shell
+- [React 19](https://react.dev/) + TypeScript — renderer UI
+- [Tailwind CSS](https://tailwindcss.com/) — utility-first styling
+- [shadcn/ui](https://ui.shadcn.com/) — accessible, customizable component primitives
+- [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) — local, offline data storage
 
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Rebuild the native SQLite binding for Electron's Node ABI
+npm run rebuild
+
+# Start the app in development mode (hot reload for renderer and main/preload)
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Building
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
 ```
+
+## License
+
+MIT © Dero35 — see [LICENSE](./LICENSE) for details.
