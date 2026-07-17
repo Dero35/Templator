@@ -1,0 +1,40 @@
+name: Sync to public portfolio repo
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private repo
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Checkout public repo
+        uses: actions/checkout@v4
+        with:
+          repository: Dero35/Templator---portfolio
+          token: ${{ secrets.PUBLIC_REPO_TOKEN }}
+          path: public-repo
+
+      - name: Strip internal-only files
+        run: rm -rf source/.agents source/CLAUDE.md source/.github
+
+      - name: Mirror content into public repo
+        run: rsync -a --delete --exclude='.git' source/ public-repo/
+
+      - name: Commit and push if changed
+        working-directory: public-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to sync."
+          else
+            git commit -m "Sync from Dero35/Templator@${GITHUB_SHA::7}"
+            git push
+          fi
