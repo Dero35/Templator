@@ -90,7 +90,7 @@ import { useState } from "react"
             </CommandList>
           </Command>
           <Dialog open={selectedTemplate != null} onOpenChange={(open) => !open && setSelectedTemplate(null)}>
-            <DialogContent className="sm:max-w-[40rem]">
+            <DialogContent className="sm:max-w-[40rem] lg:max-w-[60rem]">
               <DialogHeader>
                 <DialogTitle>{selectedTemplate?.title}</DialogTitle>
               </DialogHeader>            
@@ -98,11 +98,11 @@ import { useState } from "react"
                 {selectedTemplate?.body}
               </div>
               <div className="flex justify-end mt-4">
-                <Button onClick={() => setSelectedTemplate(null)}>
+                <Button className="w-24" onClick={() => setSelectedTemplate(null)}>
                   Close
                 </Button>
                 <Button 
-                  className="ms-4"
+                  className="w-24 ms-4"
                   onClick={() => {
                     if (selectedTemplate) {
                       navigator.clipboard.writeText(selectedTemplate.body)

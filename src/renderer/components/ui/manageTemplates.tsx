@@ -47,16 +47,16 @@ export function ManageTemplates() {
     return (
         <div className="space-y-4 flex-1 min-h-0 flex flex-col">
             <p>You have {templates.length} templates saved.</p>
-            <ScrollArea className="flex-1 min-h-0">
+            <ScrollArea className="flex-1 min-h-0">                
                 {templates.length === 0 && (
                     <p>No templates found. Go add some!</p>
                 )}
                 {templates.map((template) => (
-                    <Card key={template.id}>
+                    <Card className="my-3 mx-1" key={template.id}>
                         <CardHeader>
                             <CardTitle>{template.title}</CardTitle>
                         </CardHeader>
-                        <CardContent>
+                        <CardContent className="flex flex-row gap-2">
                             <Button 
                                 variant="secondary"
                                 className="w-1/2"
